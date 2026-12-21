@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-image="zachetka:1.0"
+image="zachetka:1.0.1"
 volume="${ZACHETKA_VOLUME:-zachetka-data-$(id -u)}"
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }

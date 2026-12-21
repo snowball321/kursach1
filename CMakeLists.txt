@@ -1,12 +1,10 @@
 cmake_minimum_required(VERSION 3.18)
-project(Zachetka VERSION 1.0 LANGUAGES CXX)
+project(Zachetka VERSION 1.0.1 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CTest)
 find_package(Qt6 6.2 REQUIRED COMPONENTS Widgets)
 find_package(OpenSSL 1.1.1 REQUIRED COMPONENTS Crypto)
-find_path(QRENCODE_INCLUDE_DIR qrencode.h REQUIRED)
-find_library(QRENCODE_LIBRARY qrencode REQUIRED)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,13 +19,12 @@ add_library(journal OBJECT
     app/application.cpp
     app/window.cpp
     app/auth.cpp
-    app/share.cpp
     app/student.cpp
     app/binary_file.cpp
     app/operations.cpp
 )
-target_include_directories(journal PUBLIC app PRIVATE ${QRENCODE_INCLUDE_DIR})
-target_link_libraries(journal PUBLIC Qt6::Widgets OpenSSL::Crypto ${QRENCODE_LIBRARY})
+target_include_directories(journal PUBLIC app)
+target_link_libraries(journal PUBLIC Qt6::Widgets OpenSSL::Crypto)
 qt_add_resources(journal "branding"
     PREFIX "/"
     FILES resources/avtf.png resources/faculty.png

@@ -4,7 +4,6 @@
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
-#include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QTableWidget>
@@ -75,24 +74,6 @@ void next() {
         }
         if (step == 1 || step == 5) {
             check(table->rowCount() == 1 && table->item(0, 1)->text() == "Смирнова Анна");
-            QTimer::singleShot(70, [] {
-                auto* modal = QApplication::activeModalWidget();
-                check(modal);
-                auto* link = modal->findChild<QLineEdit*>();
-                if (step == 1) {
-                    check(link->text() == "https://disk.yandex.ru/d/FxYx9x-4CHZAEA");
-                    link->setText("https://disk.yandex.ru/d/test");
-                    click(modal, "Сохранить");
-                }
-                check(link->text() == "https://disk.yandex.ru/d/test");
-                bool found = false;
-                for (auto* label : modal->findChildren<QLabel*>()) {
-                    if (!label->pixmap(Qt::ReturnByValue).isNull()) found = true;
-                }
-                check(found);
-                click(modal, "Закрыть");
-            });
-            click(window, "QR-код");
         }
         click(window, "Выйти");
     } else {

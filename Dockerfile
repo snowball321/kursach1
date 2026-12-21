@@ -1,11 +1,11 @@
 FROM debian:bookworm-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      libqt6widgets6 qt6-qpa-plugins libssl3 fonts-dejavu-core libqrencode4 \
+      libqt6widgets6 qt6-qpa-plugins libssl3 fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 FROM runtime AS toolchain
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      g++ cmake make qt6-base-dev libssl-dev libqrencode-dev xvfb xauth \
+      g++ cmake make qt6-base-dev libssl-dev xvfb xauth \
     && rm -rf /var/lib/apt/lists/*
 FROM toolchain AS build
 RUN --mount=type=bind,source=.,target=/src,readonly \

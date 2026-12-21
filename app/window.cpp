@@ -1,5 +1,4 @@
 #include "window.hpp"
-#include "share.hpp"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -178,11 +177,6 @@ StudentWindow::StudentWindow(const std::filesystem::path& dataDirectory, const Q
     header->setAlignment(Qt::AlignVCenter);
     header->addWidget(title);
     header->addWidget(subtitle);
-    auto* share = new QPushButton("QR-код");
-    share->setToolTip("Показать QR-код для скачивания программы");
-    connect(share, &QPushButton::clicked, this, [this, dataDirectory] {
-        showDownloadCode(this, dataDirectory);
-    });
     auto* top = new QHBoxLayout;
     auto* brand = new QLabel;
     brand->setPixmap(QPixmap(":/resources/avtf.png").scaledToHeight(42, Qt::SmoothTransformation));
@@ -196,7 +190,6 @@ StudentWindow::StudentWindow(const std::filesystem::path& dataDirectory, const Q
         close();
     });
     top->addWidget(logout);
-    top->addWidget(share);
     layout->addLayout(top);
 
     auto* tabs = new QTabWidget;
