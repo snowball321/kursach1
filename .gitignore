@@ -1,0 +1,13 @@
+/build*/
+/dist/
+/data/
+.cache/
+*.bin
+*.bin.tmp
+session.lock
+*.tar
+*.tar.gz
+*.tgz
+*.AppImage
+.vscode/
+.idea/
