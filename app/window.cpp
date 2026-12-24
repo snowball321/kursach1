@@ -37,8 +37,6 @@ struct NameFields {
     QLineEdit* patronymic = new QLineEdit;
 
     explicit NameFields(QFormLayout& form, const QString& fullName = {}) {
-        lastName->setPlaceholderText("Иванов");
-        firstName->setPlaceholderText("Иван");
         patronymic->setPlaceholderText("Необязательно");
         lastName->setText(fullName.section(' ', 0, 0));
         firstName->setText(fullName.section(' ', 1, 1));

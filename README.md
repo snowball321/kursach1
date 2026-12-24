@@ -12,14 +12,14 @@ bash start.sh
 
 Требуются локальный Docker Engine для Linux, доступ пользователя к нему, X11 или XWayland и `xauth`. Команда `docker info` должна работать от обычного пользователя. В Debian и Ubuntu для установки xauth выполните `sudo apt install xauth`. Запускайте программу в графическом сеансе своего пользователя без sudo.
 
-При первом запуске скрипт загружает готовый образ из соседнего файла `zachetka.tar`. При запуске из исходников он сам соберёт отсутствующий образ. Для сборки нужен интернет. Повторные запуски используют уже установленный образ `zachetka:1.0.2`.
+При первом запуске скрипт загружает готовый образ из соседнего файла `zachetka.tar`. При запуске из исходников он сам соберёт отсутствующий образ. Для сборки нужен интернет. Повторные запуски используют уже установленный образ `zachetka:1.0.3`.
 
 ## Запуск из репозитория и VS Code
 
 Откройте папку с `CMakeLists.txt`. Для сборки или обновления образа после изменения исходников выполните в терминале
 
 ```bash
-docker build -t zachetka:1.0.2 .
+docker build -t zachetka:1.0.3 .
 ./start.sh
 ```
 
@@ -60,7 +60,7 @@ ctest --test-dir build --output-on-failure
 ```bash
 umask 077
 docker run --rm --network none --entrypoint tar \
-  -v "zachetka-data-$(id -u):/data:ro" zachetka:1.0.2 \
+  -v "zachetka-data-$(id -u):/data:ro" zachetka:1.0.3 \
   -C /data -czf - . > "journal-$(date +%Y%m%d-%H%M%S).tar.gz"
 ```
 

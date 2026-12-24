@@ -67,6 +67,8 @@ void next() {
                 const auto fields = modal->findChildren<QLineEdit*>();
                 const QStringList values{"Смирнова", "Анна", "", "АБ520", "5 4", "5"};
                 check(fields.size() == values.size());
+                check(fields[0]->placeholderText().isEmpty());
+                check(fields[1]->placeholderText().isEmpty());
                 for (int i = 0; i < fields.size(); ++i) fields[i]->setText(values[i]);
                 click(modal, "Сохранить");
             });

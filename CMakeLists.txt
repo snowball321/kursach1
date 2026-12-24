@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.18)
-project(Zachetka VERSION 1.0.2 LANGUAGES CXX)
+project(Zachetka VERSION 1.0.3 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CTest)
