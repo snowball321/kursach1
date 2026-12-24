@@ -22,6 +22,20 @@ int main() {
         check(false);
     } catch (const std::invalid_argument&) {}
 
+    const auto lengths = root / "lengths.bin";
+    for (const std::string& password : {std::string("абвгдеж"), std::string(129, 'a')}) {
+        try {
+            createAccount(lengths, "shortOrLong", password);
+            check(false);
+        } catch (const std::invalid_argument&) {}
+    }
+    createAccount(lengths, "eight", "абвгдежз");
+    check(authenticate(lengths, "eight", "абвгдежз"));
+    std::string longest;
+    for (int i = 0; i < 128; ++i) longest += "я";
+    createAccount(lengths, "longest", longest);
+    check(authenticate(lengths, "longest", longest));
+
     const auto path = profileDirectory(root, "Ivan");
     StudentRecords first(path);
     first.add({"АБ520", "Иванов Иван", {5, 4}, {4, 4, 4}});

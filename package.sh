@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-image=zachetka:1.0.1
+image=zachetka:1.0.2
 docker build -t "$image" .
 arch=$(docker image inspect --format '{{.Architecture}}' "$image")
 mkdir -p dist

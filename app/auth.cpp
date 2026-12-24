@@ -2,6 +2,9 @@
 
 #include "binary_file.hpp"
 
+#include <QList>
+#include <QString>
+
 #include <algorithm>
 #include <array>
 #include <fstream>
@@ -48,8 +51,9 @@ std::string loginKey(std::string login) {
     return login;
 }
 
-bool validPassword(const std::string& password) {
-    return password.size() >= 8 && password.size() <= 128;
+bool validNewPassword(const std::string& password) {
+    const auto length = QString::fromStdString(password).toUcs4().size();
+    return length >= 8 && length <= 128;
 }
 
 Hash hashPassword(const std::string& password, const Salt& salt) {
@@ -129,8 +133,8 @@ void createAccount(const std::filesystem::path& file, const std::string& login,
     if (!validLogin(login)) {
         throw std::invalid_argument("Логин: от 1 до 40 латинских букв, цифр или символов ._-.");
     }
-    if (!validPassword(password)) {
-        throw std::invalid_argument("Пароль должен содержать от 8 до 128 байт.");
+    if (!validNewPassword(password)) {
+        throw std::invalid_argument("Пароль должен содержать от 8 до 128 символов.");
     }
 
     auto accounts = loadAccounts(file);
@@ -152,7 +156,8 @@ void createAccount(const std::filesystem::path& file, const std::string& login,
 
 bool authenticate(const std::filesystem::path& file, const std::string& login,
                   const std::string& password) {
-    if (!validLogin(login) || !validPassword(password)) {
+    // Раньше минимум проверялся в байтах. Сохраняем вход для старых паролей.
+    if (!validLogin(login) || password.size() < 8 || password.size() > 128 * 4) {
         return false;
     }
     const auto accounts = loadAccounts(file);

@@ -49,7 +49,7 @@ QWidget* accountPage(QDialog& dialog, const std::filesystem::path& accountFile,
         repeatPassword->setEchoMode(QLineEdit::Password);
         form->addRow("Повторите пароль", repeatPassword);
         login->setPlaceholderText("Латинские буквы, цифры, ._-");
-        password->setPlaceholderText("От 8 до 128 байт");
+        password->setPlaceholderText("От 8 до 128 символов");
     }
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
