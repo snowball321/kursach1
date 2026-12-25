@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Student Performance
-Name[ru]=Успеваемость студентов
-Comment[ru]=Анализ экзаменационных оценок студентов направления «Информационная безопасность»
-Exec="@CMAKE_INSTALL_FULL_BINDIR@/session_quality"
-Icon=accessories-calculator
-Terminal=false
-Categories=Education;
